@@ -385,6 +385,11 @@ clpConfig:
   #     system_memory_gb: 8
   #     # Optional: How many archives one table scan reads at once on a worker.
   #     max_drivers_per_task: 1
+  #     # Optional: The rows per batch that operators output when they can't estimate row sizes
+  #     # (the `preferred_output_batch_rows` session property, Presto's default 1024). The
+  #     # coordinator sets it for every query; a query's own `SET SESSION` overrides it. Defaults to
+  #     # 8192.
+  #     preferred_output_batch_rows: 8192
   #   # Split filter config for Presto CLP connector.
   #   # See https://docs.yscope.com/presto/connector/clp.html#split-filter-config-file
   #   split_filter: {}

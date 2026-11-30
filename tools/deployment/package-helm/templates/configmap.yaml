@@ -471,6 +471,16 @@ data:
   presto-coordinator-config-split-filter.json: |
     {{ .split_filter | toJson }}
 
+  {{- /* Session property defaults for every query; a query's own `SET SESSION` overrides them. */}}
+  presto-coordinator-config-session-property-config.properties: |
+    session-property-config.configuration-manager=file
+    session-property-manager.config-file=/opt/presto-server/etc/session-property-config.json
+
+  presto-coordinator-config-session-property-config.json: |
+    [{"sessionProperties": {
+      "preferred_output_batch_rows": "{{ .worker.preferred_output_batch_rows | default 8192 | int }}"
+    }}]
+
   presto-worker-config-config.properties: |
     discovery.uri=http://{{ include "clp.fullname" $ }}-presto-coordinator:8889
     http-server.http.port=8889
